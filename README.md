@@ -124,5 +124,5 @@ native wallpaper is the finished article.
 
 ## Licence
 
-No licence file is included — all rights reserved by the author unless one is
-added.
+[MIT](LICENSE) © 2026 Aditya Jat. You can use, modify, share and sell it freely;
+keep the licence notice with any copy.
