@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060103" />
+  <title>Crimson Eye Seal — Interactive ASCII Wallpaper</title>
+  <script>
+    // Applied before first paint so the wallpaper build never flashes the HUD.
+    try {
+      var q = location.search;
+      if (/[?&]wallpaper/.test(q)) document.documentElement.classList.add("wallpaper");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="stage" id="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="ascii" aria-label="An animated crimson eye inside an occult seal, rendered in ASCII characters"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="edge" aria-hidden="true"></div>
+  </div>
+
+  <header class="hud hud-top">
+    <div class="brand">
+      <span class="mark">◉</span>
+      <span class="brand-text">
+        <strong>CRIMSON EYE SEAL</strong>
+        <em>it is already watching</em>
+      </span>
+    </div>
+
+    <div class="hud-actions">
+      <button class="chip" id="hudToggle" type="button" aria-pressed="true" title="Toggle interface (H)">
+        <span class="dot"></span> HUD
+      </button>
+      <button class="chip" id="fsToggle" type="button" title="Fullscreen (F)">
+        FULLSCREEN
+      </button>
+    </div>
+  </header>
+
+  <aside class="hud hud-left" aria-hidden="true">
+    <div class="readout">
+      <span class="label">HUNGER</span>
+      <div class="meter"><i id="meterFill"></i></div>
+      <span class="value" id="meterValue">00.0</span>
+    </div>
+    <div class="readout small">
+      <span class="label">OCULUS</span>
+      <span class="value" id="gazeValue">+0.00 / +0.00</span>
+    </div>
+  </aside>
+
+  <footer class="hud hud-bottom">
+    <div class="hints hints-desktop">
+      <span><b>MOVE</b> to look</span>
+      <span><b>HOLD</b> to feed it</span>
+      <span><b>SCROLL</b> to zoom</span>
+      <span><b>SPACE</b> to blink</span>
+      <span><b>W</b> wallpaper</span>
+      <span><b>H</b> hide HUD</span>
+    </div>
+    <div class="hints hints-touch">
+      <span><b>DRAG</b> to look</span>
+      <span><b>HOLD</b> to feed it</span>
+      <span><b>DOUBLE-TAP</b> to blink</span>
+    </div>
+    <div class="sigil-line" aria-hidden="true">· · · ✦ · · ·</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
