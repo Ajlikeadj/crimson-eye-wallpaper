@@ -81,6 +81,41 @@ renders one frame offscreen without touching the desktop (see the comment on
 `%TEMP%\crimson-eye-native.log` carries fps and a per-stage millisecond
 breakdown.
 
+## Statistics
+
+**Size**
+
+| | |
+|---|---|
+| Native engine source | 5 C# files, 5,760 lines (~258 KB) |
+| Built executable | 166 KB (`CrimsonEyeNative.exe`), single file, no installer |
+| Runtime dependencies | none beyond the .NET Framework 4 that ships with Windows |
+| Palette | 6 colour families × 7 brightness levels |
+| Script band | 24 runes |
+| Garden | up to 16 roses, 3 briar strands |
+| Instrumented draw stages | 29, timed every frame |
+
+**Performance** — measured on a 1920×1080 desktop over one continuous 1 h 54 min
+run (458 log samples, 0 exceptions):
+
+| Metric | Value |
+|---|---|
+| Frame rate, resting | 24 fps target, 25.6 fps average in the log |
+| Frame rate, hot | up to 60 fps (59.7 fps peak observed) |
+| Frame time | 14.0 ms average per 15 s window (10.3 ms best, 21.3 ms worst average) |
+| Software composite | 12.2 ms average |
+| — the seal | 4.7 ms |
+| — the page (dust, field, wisps, ash) | 2.9 ms |
+| — DWM handoff | 1.7 ms |
+| Memory | ~72 MB working set, steady |
+| Crashes / exceptions | 0 |
+
+Activity logged over the same run: 90 sleep/wake cycles, 514 resonance waves,
+594 falling stars, 174 lock-ons and 1,719 ward-bleed drips.
+
+The test machine was running at ~65–70% of its nominal clock for part of that
+run (external load), so the frame times above are on the conservative side.
+
 ## Web versions
 
 `index.html`, `main.js` and `styles.css` are the original browser versions of
